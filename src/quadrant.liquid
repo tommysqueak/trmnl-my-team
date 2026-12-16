@@ -1,7 +1,18 @@
-<div class="layout layout--col layout--center">
-  <span class="title title--large">Quadrant</span>
+<div class="layout layout--col layout--center gap--small">
+  {% if has_fixture %}
+    <div class="flex flex--row flex--center gap--medium">
+      <img class="image image--adaptive w--12 lg:w--16" src="{{ fixture.home.crest }}">
+      <span class="title title--large">{{ fixture.home.code }}</span>
+      <span class="value value--small">v</span>
+      <span class="title title--large">{{ fixture.away.code }}</span>
+      <img class="image image--adaptive w--12 lg:w--16" src="{{ fixture.away.crest }}">
+    </div>
+    <span class="label label--gray">{{ fixture.competition }}</span>
+    <span class="value value--xsmall lg:value--base">{{ kickoff_date }}</span>
+    <span class="value value--xsmall lg:value--base">{{ kickoff_time }}</span>
+  {% else %}
+    <span class="title title--base">{{ club.name | default: 'My Team' }}</span>
+    <span class="value value--xsmall">No upcoming fixture scheduled</span>
+  {% endif %}
 </div>
-
-<div class="title_bar">
-  <span class="title">My Plugin</span>
-</div>
+{% render 'title_bar', club_name: club.name %}
