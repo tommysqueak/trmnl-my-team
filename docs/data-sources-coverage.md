@@ -46,6 +46,20 @@ ESPN FA Cup result (eng.fa):
  "scores":[{"t":"Guiseley","s":"2"},{"t":"Notts County","s":"4"}]}
 ```
 
+ESPN cup team schedule (eng.league_cup, Liverpool, 2026-12-17):
+
+```json
+{"events":[{"date":"2026-10-28T20:00Z","seasonType":{"name":"Fourth Round"},
+ "competitions":[{"status":{"type":{"state":"post"}},
+ "competitors":[{"team":{"id":"364"},"winner":true},
+                {"team":{"id":"363"},"winner":false}]}]}]}
+```
+
+`teams/{id}/schedule` lists the club's ties in rounds already underway or earlier;
+`?fixture=true` advances to the next round holding one of its ties. Rounds the club
+did not play in are absent (e.g. FA Cup R1/R2 for a top-flight club), and a cup the
+club has not entered yet returns `events: []`.
+
 PulseLive standings v5 (verified 200, 8.5 KB):
 
 ```json

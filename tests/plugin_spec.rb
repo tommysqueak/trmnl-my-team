@@ -8,10 +8,40 @@ RSpec.describe 'My Team — Premier League' do
 
   let(:mocks) do
     {
-      "#{espn}/eng.1/teams/*/schedule*" => { json: fixture.call('espn_liverpool_schedule_pl') },
-      "#{espn}/eng.fa/teams/*/schedule*" => { json: fixture.call('espn_liverpool_schedule_facup') },
-      "#{espn}/eng.league_cup/teams/*/schedule*" => { json: fixture.call('espn_liverpool_schedule_carabao') },
-      "#{espn}/uefa.champions/teams/*/schedule*" => { json: fixture.call('espn_liverpool_schedule_ucl') },
+      "#{espn}/eng.1/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_pl') },
+      "#{espn}/eng.fa/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_facup') },
+      "#{espn}/eng.fa/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_facup') },
+      "#{espn}/eng.league_cup/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_carabao') },
+      "#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_carabao') },
+      "#{espn}/uefa.champions/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_ucl') },
+    }
+  end
+
+  # A minimal cup results payload in the ESPN shape, holding just the fields the transform reads.
+  cup_tie = lambda do |date, round, home, home_wins, away, away_wins|
+    ids = { 'Liverpool' => '364', 'Tottenham Hotspur' => '367', 'AFC Bournemouth' => '349', 'Chelsea' => '363' }
+    competitor = lambda do |name, side, wins|
+      {
+        'homeAway' => side, 'winner' => wins, 'advance' => nil,
+        'team' => { 'id' => ids.fetch(name), 'displayName' => name },
+        'score' => { 'value' => wins ? 2.0 : 1.0, 'displayValue' => wins ? '2' : '1' },
+      }
+    end
+    {
+      'date' => date,
+      'seasonType' => { 'name' => round },
+      'competitions' => [{ 'notes' => [], 'competitors' => [competitor.call(home, 'home', home_wins), competitor.call(away, 'away', away_wins)] }],
+    }
+  end
+
+  let(:eliminated_carabao) do
+    {
+      'season' => { 'year' => 2026, 'name' => 'Quarterfinals', 'displayName' => '2026-27 English Carabao Cup' },
+      'team' => { 'id' => '364', 'displayName' => 'Liverpool' },
+      'events' => [
+        cup_tie.call('2026-09-15T19:00Z', 'Third Round', 'Liverpool', true, 'Tottenham Hotspur', false),
+        cup_tie.call('2026-12-16T20:00Z', 'Quarterfinals', 'Liverpool', false, 'AFC Bournemouth', true),
+      ],
     }
   end
 
@@ -25,6 +55,45 @@ RSpec.describe 'My Team — Premier League' do
   # `trmnlp test --update` (or the workflow's update_snapshots run) and commit tests/snapshots.
   it 'looks as it did' do
     expect(trmnl.render(mocks:, custom_fields:)).to match_snapshot
+  end
+
+  it 'shows the round reached in each cup while the club is alive' do
+    screen = trmnl.render(view: 'full', mocks:, custom_fields:)
+    expect(screen).to have_no_problems.and(have_a_mock_for_every_request)
+    expect(screen.text).to include('FA Cup').and include('R3').and include('Carabao Cup').and include('QF')
+    expect(screen.text).not_to include('R1')
+    expect(screen.text).not_to include('R2')
+  end
+
+  it 'shows elimination when the club loses its latest tie' do
+    out_mocks = mocks.merge(
+      "#{espn}/eng.league_cup/teams/*/schedule?fixture=true" => { json: { events: [] } },
+      "#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: eliminated_carabao },
+    )
+    screen = trmnl.render(view: 'full', mocks: out_mocks, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('Carabao Cup').and include('Out · QF')
+    expect(screen.text).to include('FA Cup').and include('R3')
+  end
+
+  it 'marks a cup won once the final is won' do
+    won = { 'events' => [cup_tie.call('2027-02-28T20:00Z', 'Final', 'Liverpool', true, 'Chelsea', false)] }
+    won_mocks = mocks.merge("#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: won })
+    screen = trmnl.render(view: 'full', mocks: won_mocks, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('Carabao Cup').and include('Won')
+  end
+
+  it 'omits a cup the source has no ties for' do
+    empty = { json: { events: [] } }
+    cupless_mocks = mocks.merge(
+      "#{espn}/eng.fa/teams/*/schedule?fixture=true" => empty,
+      "#{espn}/eng.fa/teams/*/schedule?fixture=false" => empty,
+    )
+    screen = trmnl.render(view: 'full', mocks: cupless_mocks, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).not_to include('FA Cup')
+    expect(screen.text).to include('Carabao Cup').and include('QF')
   end
 
   it 'shows an honest empty state when no fixture is scheduled anywhere' do
@@ -51,6 +120,7 @@ RSpec.describe 'My Team — Premier League' do
       competitors = event.dig('competitions', 0, 'competitors')
       expect(competitors.size).to eq(2)
       expect(event).to include('date')
+      expect(event.fetch('seasonType')).to include('name')
       expect(competitors.map { |c| c.fetch('team') }).to all(include('displayName', 'abbreviation', 'id'))
     end
 
@@ -68,5 +138,21 @@ RSpec.describe 'My Team — Premier League' do
     names = entry.fetch('stats').map { it.fetch('name') }
     expect(names).to include('rank', 'points', 'pointDifferential')
     expect(entry.fetch('team')).to include('displayName')
+
+    %w[espn_liverpool_results_facup espn_liverpool_results_carabao].each do |name|
+      payload = fixture.call(name)
+      expect(payload.dig('team', 'id')).to eq('364')
+      payload.fetch('events').each do |event|
+        competitors = event.dig('competitions', 0, 'competitors')
+        expect(competitors).to all(include('winner'))
+        expect(competitors.map { |c| c.fetch('team') }).to all(include('displayName'))
+        expect(event.fetch('seasonType')).to include('name')
+      end
+    end
+    carabao_ties = fixture.call('espn_liverpool_results_carabao').fetch('events')
+    expect(carabao_ties.size).to eq(3)
+    advances = carabao_ties.flat_map { |tie| tie.dig('competitions', 0, 'competitors').map { it['advance'] } }
+    expect(advances).to include(true)
+    expect(fixture.call('espn_liverpool_results_facup').fetch('events')).to be_empty
   end
 end
