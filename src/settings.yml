@@ -13,7 +13,7 @@ framework_version: latest
 polling_url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{{ club }}/schedule?fixture=true'
 polling_headers: ''
 name: "My Team — Premier League"
-description: "Next fixture and cup rounds"
+description: "Next fixture, cup rounds and European position"
 refresh_interval: 60
 serverless_language: python
 custom_fields:
@@ -23,7 +23,7 @@ custom_fields:
     field_type: author_bio
     category: sports
     github_url: 'https://github.com/tommysqueak/trmnl-my-team'
-    description: 'This plugin shows your Premier League club''s next fixture: both crests, the competition, and kickoff in your timezone, plus how far the club has gone in the FA Cup and the Carabao Cup.<br /><br /> Data from ESPN''s public site API; refreshes hourly.'
+    description: 'This plugin shows your Premier League club''s next fixture: both crests, the competition, and kickoff in your timezone, how far the club has gone in the FA Cup and the Carabao Cup, and where it sits in its European league-phase table.<br /><br /> Data from ESPN''s public site API; refreshes hourly.'
   -
     keyname: club
     field_type: select

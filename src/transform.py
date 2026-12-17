@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import requests
 
 BASE_URL = 'https://site.api.espn.com/apis/site/v2/sports/soccer'
+STANDINGS_BASE = 'https://site.api.espn.com/apis/v2/sports/soccer'
 CREST_URL = 'https://a.espncdn.com/i/teamlogos/soccer/500/{}.png'
 
 LEAGUE_LABELS = {
@@ -10,9 +11,11 @@ LEAGUE_LABELS = {
     'eng.fa': 'FA Cup',
     'eng.league_cup': 'Carabao Cup',
     'uefa.champions': 'Champions League',
+    'uefa.europa': 'Europa League',
 }
-FETCHED_LEAGUES = ['eng.fa', 'eng.league_cup', 'uefa.champions']
+FETCHED_LEAGUES = ['eng.fa', 'eng.league_cup', 'uefa.champions', 'uefa.europa']
 CUP_LEAGUES = ('eng.fa', 'eng.league_cup')
+EURO_LEAGUES = ('uefa.champions', 'uefa.europa')
 ROUND_CODES = {
     'First Round': 'R1',
     'Second Round': 'R2',
@@ -116,6 +119,45 @@ def club_advanced(ties, club_id, club_name):
     return False
 
 
+def ordinal(number):
+    suffix = 'th' if 10 <= number % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(number % 10, 'th')
+    return '{}{}'.format(number, suffix)
+
+
+def league_phase_stats(children, club_id):
+    for child in children:
+        entries = ((child or {}).get('standings') or {}).get('entries') or []
+        for entry in entries:
+            if isinstance(entry, dict) and str((entry.get('team') or {}).get('id')) == str(club_id):
+                return {stat.get('name'): stat.get('displayValue')
+                        for stat in entry.get('stats') or [] if isinstance(stat, dict)}
+    return None
+
+
+def fetch_standings(league):
+    response = requests.get('{}/{}/standings'.format(STANDINGS_BASE, league), timeout=2)
+    response.raise_for_status()
+    children = response.json().get('children')
+    return children if isinstance(children, list) else []
+
+
+def europe_chip(club_id):
+    for league in EURO_LEAGUES:
+        try:
+            children = fetch_standings(league)
+        except Exception:
+            continue
+        stats = league_phase_stats(children, club_id) or {}
+        try:
+            position = ordinal(int(stats.get('rank')))
+        except (TypeError, ValueError):
+            continue
+        points = stats.get('points')
+        if points:
+            return {'name': LEAGUE_LABELS[league], 'display': '{} · {} pts'.format(position, points)}
+    return None
+
+
 def cup_progress(results, upcoming, club_id, club_name):
     played = sorted([e for e in list(results) + list(upcoming) if isinstance(e, dict)],
                     key=kickoff_sort_key)
@@ -152,7 +194,7 @@ def run(input):
     primary = first_upcoming(input.get('events'))
     if primary:
         candidates.append((primary, LEAGUE_LABELS['eng.1']))
-    cups = []
+    chips = []
     upcoming_by_league = {}
     if club.get('name'):
         for league in FETCHED_LEAGUES:
@@ -171,12 +213,15 @@ def run(input):
             display = cup_progress(results, upcoming_by_league.get(league) or [],
                                    club.get('id'), club.get('name'))
             if display:
-                cups.append({'name': LEAGUE_LABELS[league], 'display': display})
+                chips.append({'name': LEAGUE_LABELS[league], 'display': display})
+        europe = europe_chip(club.get('id'))
+        if europe:
+            chips.append(europe)
     candidates.sort(key=lambda pair: kickoff_sort_key(pair[0]))
     fixture = build_fixture(*candidates[0]) if candidates else None
     return {
         'has_fixture': fixture is not None,
         'club': club,
         'fixture': fixture,
-        'cups': cups,
+        'chips': chips,
     }
