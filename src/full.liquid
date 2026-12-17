@@ -29,6 +29,16 @@
       <span class="value value--small">No upcoming fixture scheduled</span>
     </div>
   {% endif %}
+  {% if strip.size > 0 %}
+    <div class="flex flex--row flex--center gap--xxlarge">
+      {% for chip in strip %}
+        <div class="flex flex--col gap--xsmall text--center">
+          <span class="label label--gray">{{ chip.name }}</span>
+          <span class="value value--small">{{ chip.display }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
   {% if chips.size > 0 %}
     <div class="flex flex--row flex--center gap--xxlarge">
       {% for chip in chips %}
