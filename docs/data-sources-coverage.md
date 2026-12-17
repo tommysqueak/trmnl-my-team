@@ -7,7 +7,7 @@ Legend: ✅ verified with probe · ⚠️ partial/derivable · ❌ absent
 | Need | ESPN (no key) | PL PulseLive (no key) | football-data.org (token) | TheSportsDB (free) | openfootball (PD) | Sky Sports ICS (no key) |
 |---|---|---|---|---|---|---|
 | PL fixtures | ✅ `eng.1` scoreboard, UTC ISO dates | ⚠️ v5 fixtures endpoint 400s on all param shapes tried | ✅ v4 matches (token) | ❌ free key redacts team ids → `eventsnext` errors | ✅ 380 matches in 2026-27 file | ✅ all-competition fixtures, venue + competition per event |
-| PL results | ✅ scoreboard `state: post` + scores; team `/schedule` carries results with winner flags | ⚠️ same endpoint 400 | ✅ v4 (token) | ❌ ids redacted → `eventslast` errors | ⚠️ stale: last score 2026-09-20 at probe time | ❌ past events keep scoreless summaries |
+| PL results | ✅ scoreboard `state: post` + scores; team `/schedule` carries results with scores and winner flags | ⚠️ same endpoint 400 | ✅ v4 (token) | ❌ ids redacted → `eventslast` errors | ⚠️ stale: last score 2026-09-20 at probe time | ❌ past events keep scoreless summaries |
 | Standings pos/pts/GD | ✅ `eng.1` standings: `rank`, `points`, `pointDifferential` | ✅ v5 `tables[0].entries[]` overall/home/away with points, GF, GA, matchweek | ✅ v4 standings (token; TIER_ONE comps) | ✅ `lookuptable` l=4328 s=2026-2027: rank/played/points/GD | ❌ none | ❌ |
 | Form (last 5) | ⚠️ derivable from team `/schedule` results (winner flags) | ❌ no form field in v5 tables | ❌ | ❌ | ⚠️ derivable where results exist | ❌ |
 | FA Cup | ✅ `eng.fa` scoreboard (probe: Guiseley 2–4 Notts County, FT) | ❌ PL only | ❌ FA Cup = TIER_TWO (paid) | ❌ cup feeds not usable free | ❌ league only | ✅ fixtures (3 Liverpool events) |
@@ -90,7 +90,7 @@ Sky ICS Liverpool: 73 VEVENTs spanning 2026-02-22 → 2027-05-30; 40 PL + 6 UCL 
 
 ## Source endpoints
 
-- ESPN: `https://site.api.espn.com/apis/site/v2/sports/soccer/{eng.1|eng.fa|eng.league_cup|uefa.champions}/scoreboard[?dates=YYYYMMDD]`, `https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings`, `https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{teamId}/schedule?fixture={true|false}`
+- ESPN: `https://site.api.espn.com/apis/site/v2/sports/soccer/{eng.1|eng.fa|eng.league_cup|uefa.champions}/scoreboard[?dates=YYYYMMDD]`, `https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings`, `https://site.api.espn.com/apis/site/v2/sports/soccer/{eng.1|eng.fa|eng.league_cup|uefa.champions|uefa.europa}/teams/{teamId}/schedule?fixture={true|false}` — one feed serves fixtures (`true`) and results with scores (`false`) per competition
 - PulseLive: `https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v5/competitions/8/seasons/2026/standings?live=false`
 - Sky ICS: `https://www.skysports.com/calendars/football/fixtures/teams/{club}` (301s to `www.skysports.com`; follow redirects)
 - football-data.org: `https://api.football-data.org/v4/...` with `X-Auth-Token`
