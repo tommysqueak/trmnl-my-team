@@ -12,6 +12,21 @@ LEAGUE_LABELS = {
     'uefa.champions': 'Champions League',
 }
 FETCHED_LEAGUES = ['eng.fa', 'eng.league_cup', 'uefa.champions']
+CUP_LEAGUES = ('eng.fa', 'eng.league_cup')
+ROUND_CODES = {
+    'First Round': 'R1',
+    'Second Round': 'R2',
+    'Third Round': 'R3',
+    'Fourth Round': 'R4',
+    'Fifth Round': 'R5',
+    'Sixth Round': 'R6',
+    'Quarterfinal': 'QF',
+    'Quarterfinals': 'QF',
+    'Semifinal': 'SF',
+    'Semifinals': 'SF',
+    'Final': 'F',
+    'Finals': 'F',
+}
 FAR_FUTURE = datetime.max.replace(tzinfo=timezone.utc)
 
 
@@ -68,11 +83,65 @@ def first_upcoming(events):
     return min(upcoming, key=kickoff_sort_key) if upcoming else None
 
 
-def fetch_first_event(league, club_id):
-    url = '{}/{}/teams/{}/schedule?fixture=true'.format(BASE_URL, league, club_id)
+def round_code(event):
+    name = ((event or {}).get('seasonType') or {}).get('name') or ''
+    return ROUND_CODES.get(name)
+
+
+def club_competitor(event, club_id):
+    for competitor in competitors_of(event):
+        if str((competitor.get('team') or {}).get('id')) == str(club_id):
+            return competitor
+    return None
+
+
+def club_advanced(ties, club_id, club_name):
+    flags = []
+    for tie in ties:
+        for competitor in competitors_of(tie):
+            if competitor.get('advance') is True:
+                flags.append(str((competitor.get('team') or {}).get('id')) == str(club_id))
+    if flags:
+        return any(flags)
+    for tie in ties:
+        side = club_competitor(tie, club_id)
+        if side and side.get('winner') is True:
+            return True
+    for tie in ties:
+        for competition in (tie or {}).get('competitions') or []:
+            for note in competition.get('notes') or []:
+                text = (note or {}).get('text') or ''
+                if club_name and text.lower().startswith('{0} advances'.format(club_name.lower())):
+                    return True
+    return False
+
+
+def cup_progress(results, upcoming, club_id, club_name):
+    played = sorted([e for e in list(results) + list(upcoming) if isinstance(e, dict)],
+                    key=kickoff_sort_key)
+    codes = []
+    for event in played:
+        code = round_code(event)
+        if code and code not in codes:
+            codes.append(code)
+    if not codes:
+        return None
+    latest = codes[-1]
+    if any(isinstance(e, dict) and round_code(e) == latest for e in upcoming):
+        return latest
+    latest_ties = [e for e in results if isinstance(e, dict) and round_code(e) == latest]
+    if club_advanced(latest_ties, club_id, club_name):
+        return 'Won' if latest == 'F' else latest
+    return 'Out · {}'.format(latest)
+
+
+def fetch_events(league, club_id, fixture):
+    url = '{}/{}/teams/{}/schedule?fixture={}'.format(
+        BASE_URL, league, club_id, 'true' if fixture else 'false')
     response = requests.get(url, timeout=2)
     response.raise_for_status()
-    return first_upcoming(response.json().get('events'))
+    events = response.json().get('events')
+    return [e for e in events if isinstance(e, dict)] if isinstance(events, list) else []
 
 
 def run(input):
@@ -83,19 +152,31 @@ def run(input):
     primary = first_upcoming(input.get('events'))
     if primary:
         candidates.append((primary, LEAGUE_LABELS['eng.1']))
+    cups = []
     upcoming_by_league = {}
     if club.get('name'):
         for league in FETCHED_LEAGUES:
             try:
-                event = fetch_first_event(league, club.get('id'))
+                upcoming_by_league[league] = fetch_events(league, club.get('id'), True)
             except Exception:
                 continue
+            event = first_upcoming(upcoming_by_league[league])
             if event:
                 candidates.append((event, LEAGUE_LABELS[league]))
+        for league in CUP_LEAGUES:
+            try:
+                results = fetch_events(league, club.get('id'), False)
+            except Exception:
+                continue
+            display = cup_progress(results, upcoming_by_league.get(league) or [],
+                                   club.get('id'), club.get('name'))
+            if display:
+                cups.append({'name': LEAGUE_LABELS[league], 'display': display})
     candidates.sort(key=lambda pair: kickoff_sort_key(pair[0]))
     fixture = build_fixture(*candidates[0]) if candidates else None
     return {
         'has_fixture': fixture is not None,
         'club': club,
         'fixture': fixture,
+        'cups': cups,
     }

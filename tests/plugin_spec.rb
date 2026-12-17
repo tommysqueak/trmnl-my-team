@@ -120,6 +120,7 @@ RSpec.describe 'My Team — Premier League' do
       competitors = event.dig('competitions', 0, 'competitors')
       expect(competitors.size).to eq(2)
       expect(event).to include('date')
+      expect(event.fetch('seasonType')).to include('name')
       expect(competitors.map { |c| c.fetch('team') }).to all(include('displayName', 'abbreviation', 'id'))
     end
 
