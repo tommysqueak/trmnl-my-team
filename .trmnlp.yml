@@ -7,7 +7,9 @@ watch:
   - src
 
 # values of custom fields (defined in src/settings.yml)
-custom_fields: {}
+custom_fields:
+  club: '364'
+  utc_offset: '0'
 
 # override variables
 variables:

@@ -1,7 +1,30 @@
-<div class="layout layout--col layout--center">
-  <span class="title title--large">Half vertical</span>
+<div class="layout">
+  <div class="flex flex--col gap--large lg:gap--xxlarge flex--between">
+    {% if has_fixture %}
+      <div class="flex flex--row flex--stretch-x portrait:flex--col portrait:gap--large text--center">
+        <div class="flex flex--col gap--xsmall">
+          <img class="image image--adaptive w--32 lg:w--48 lg:portrait:w--64" src="{{ fixture.home.crest }}">
+          <span class="title lg:title--large">{{ fixture.home.name }}</span>
+        </div>
+        <div class="flex flex--col gap--xsmall">
+          <img class="image image--adaptive w--32 lg:w--48 lg:portrait:w--64" src="{{ fixture.away.crest }}">
+          <span class="title lg:title--large">{{ fixture.away.name }}</span>
+        </div>
+      </div>
+      <div class="flex flex--col gap--xsmall text--center">
+        <span class="label label--gray">{{ fixture.competition }}</span>
+        <span class="value value--small portrait:value--xsmall lg:value--base">{{ kickoff_date }}</span>
+        <span class="value value--small portrait:value--xsmall lg:value--base">{{ kickoff_time }}</span>
+      </div>
+    {% else %}
+      <div class="flex flex--col flex--center gap--small">
+        {% if club.crest %}
+          <img class="image image--adaptive w--16" src="{{ club.crest }}">
+        {% endif %}
+        <span class="title lg:title--base">{{ club.name | default: 'My Team' }}</span>
+        <span class="value value--xsmall">No upcoming fixture scheduled</span>
+      </div>
+    {% endif %}
+  </div>
 </div>
-
-<div class="title_bar">
-  <span class="title">My Plugin</span>
-</div>
+{% render 'title_bar', club_name: club.name %}

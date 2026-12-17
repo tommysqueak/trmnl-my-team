@@ -1,1 +1,19 @@
+{% assign offset_setting = trmnl.plugin_settings.custom_fields_values.utc_offset %}
+{% if offset_setting == blank or offset_setting == 'auto' %}
+  {% assign tz_offset = trmnl.user.utc_offset | plus: 0 %}
+{% else %}
+  {% assign tz_offset = offset_setting | plus: 0 %}
+{% endif %}
+{% if has_fixture %}
+  {% assign kickoff_epoch = fixture.kickoff_utc | date: '%s' | plus: tz_offset %}
+  {% assign kickoff_date = kickoff_epoch | date: '%Y-%m-%d' | l_date: '%A, %B %e', trmnl.user.locale %}
+  {% assign kickoff_time = kickoff_epoch | date: '%l:%M %p' | strip %}
+{% endif %}
 
+{% template title_bar %}
+<div class="title_bar">
+  <img class="image image--adaptive" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJjdXJyZW50Q29sb3IiPjxwYXRoIGQ9Ik0xMiAyYTEwIDEwIDAgMSAwIDAgMjAgMTAgMTAgMCAwIDAgMC0yMHptMCAyLjIgMy41IDIuNS0xLjMgNGgtNC40bC0xLjMtNEwxMiA0LjJ6TTUuMiA5LjZsMy0uMyAxLjMgMy45LTIuMyAzLTMuMS0xLjRhOCA4IDAgMCAxIDEuMS01LjJ6bTIuNyA4LjggMS45LTIuNGg0LjRsMS45IDIuNGE4IDggMCAwIDEtOC4yIDB6bTEwLjktMy42LTMuMSAxLjQtMi4zLTMgMS4zLTMuOSAzLS4zYTggOCAwIDAgMSAxLjEgNS44eiIvPjwvc3ZnPg==">
+  <span class="title">{{ club_name | default: 'My Team' }}</span>
+  <span class="instance">Premier League</span>
+</div>
+{% endtemplate %}
