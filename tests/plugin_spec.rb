@@ -25,12 +25,14 @@ RSpec.describe 'My Team — Premier League' do
   let(:mocks) do
     {
       "#{espn}/eng.1/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_pl') },
+      "#{espn}/eng.1/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_pl') },
       "#{espn}/eng.fa/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_facup') },
       "#{espn}/eng.fa/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_facup') },
       "#{espn}/eng.league_cup/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_carabao') },
       "#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_carabao') },
       "#{espn}/uefa.champions/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_ucl') },
       "#{espn}/uefa.europa/teams/*/schedule?fixture=true" => { json: { events: [] } },
+      "#{espn_v2}/eng.1/standings" => { json: fixture.call('espn_eng1_standings') },
       "#{espn_v2}/uefa.champions/standings" => { json: fixture.call('espn_liverpool_ucl_standings') },
       "#{espn_v2}/uefa.europa/standings" => { json: league_phase_table.call([standings_entry.call('362', 'Aston Villa', 'AVL', 8, 10)]) },
     }
@@ -50,6 +52,22 @@ RSpec.describe 'My Team — Premier League' do
       'date' => date,
       'seasonType' => { 'name' => round },
       'competitions' => [{ 'notes' => [], 'competitors' => [competitor.call(home, 'home', home_wins), competitor.call(away, 'away', away_wins)] }],
+    }
+  end
+
+  # A minimal league result in the ESPN shape, holding just the fields the transform reads.
+  league_result = lambda do |date, home, home_wins, away, away_wins|
+    ids = { 'Liverpool' => '364', 'AFC Bournemouth' => '349', 'Arsenal' => '359' }
+    competitor = lambda do |name, side, wins|
+      {
+        'homeAway' => side, 'winner' => wins,
+        'team' => { 'id' => ids.fetch(name) },
+        'score' => { 'value' => wins ? 2.0 : 1.0, 'displayValue' => wins ? '2' : '1' },
+      }
+    end
+    {
+      'date' => date,
+      'competitions' => [{ 'status' => { 'type' => { 'state' => 'post' } }, 'competitors' => [competitor.call(home, 'home', home_wins), competitor.call(away, 'away', away_wins)] }],
     }
   end
 
@@ -132,6 +150,46 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen.text).not_to include('Champions League')
   end
 
+  it 'shows league position, points, goal difference and form under the hero' do
+    screen = trmnl.render(view: 'full', mocks:, custom_fields:)
+    expect(screen).to have_no_problems.and(have_a_mock_for_every_request)
+    expect(screen.text).to include('Premier League').and include('4th · 26 pts · +6')
+    expect(screen.text).to include('Form').and include('W D W L D')
+  end
+
+  it 'keeps the rest of the screen when the standings are unavailable' do
+    failed = mocks.merge("#{espn_v2}/eng.1/standings" => { status: 500, body: '' })
+    screen = trmnl.render(view: 'full', mocks: failed, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).not_to include('4th')
+    expect(screen.text).not_to include('26 pts')
+    expect(screen.text).to include('Form').and include('W D W L D')
+    expect(screen.text).to include('FA Cup').and include('R3')
+  end
+
+  it 'keeps the position when the results are unavailable' do
+    failed = mocks.merge("#{espn}/eng.1/teams/*/schedule?fixture=false" => { status: 500, body: '' })
+    screen = trmnl.render(view: 'full', mocks: failed, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('4th · 26 pts · +6')
+    expect(screen.text).not_to include('Form')
+  end
+
+  it 'shows the results it has before five league games are played' do
+    early = mocks.merge(
+      "#{espn}/eng.1/teams/*/schedule?fixture=false" => { json: {
+        'team' => { 'id' => '364' },
+        'events' => [
+          league_result.call('2026-08-15T14:00Z', 'Liverpool', true, 'AFC Bournemouth', false),
+          league_result.call('2026-08-22T14:00Z', 'Liverpool', false, 'Arsenal', true),
+        ],
+      } },
+    )
+    screen = trmnl.render(view: 'full', mocks: early, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('Form').and include('W L')
+  end
+
   it 'omits the European section for a club without European football' do
     domestic_mocks = mocks.merge(
       "#{espn_v2}/uefa.champions/standings" => { json: league_phase_table.call([standings_entry.call('86', 'Real Madrid', 'RMA', 1, 18)]) },
@@ -183,7 +241,22 @@ RSpec.describe 'My Team — Premier League' do
     entry = fixture.call('espn_eng1_standings').dig('children', 0, 'standings', 'entries', 0)
     names = entry.fetch('stats').map { it.fetch('name') }
     expect(names).to include('rank', 'points', 'pointDifferential')
-    expect(entry.fetch('team')).to include('displayName')
+    expect(entry.fetch('team')).to include('displayName', 'id')
+    liverpool = fixture.call('espn_eng1_standings').dig('children', 0, 'standings', 'entries')
+                                              .find { it.dig('team', 'id') == '364' }
+    values = liverpool.fetch('stats').to_h { |stat| [stat.fetch('name'), stat.fetch('displayValue')] }
+    expect(values).to include('rank' => '4', 'points' => '26', 'pointDifferential' => '+6')
+
+    league_results = fixture.call('espn_liverpool_results_pl')
+    expect(league_results.dig('team', 'id')).to eq('364')
+    expect(league_results.dig('team', 'displayName')).to eq('Liverpool')
+    played = league_results.fetch('events')
+    expect(played.size).to be >= 5
+    played.each do |result|
+      expect(result.dig('competitions', 0, 'status', 'type', 'state')).to eq('post')
+      expect(result.dig('competitions', 0, 'competitors')).to all(include('winner'))
+      expect(result.dig('competitions', 0, 'competitors').map { |c| c.fetch('team') }).to all(include('id'))
+    end
 
     league_phase = fixture.call('espn_liverpool_ucl_standings').dig('children', 0)
     expect(league_phase.fetch('name')).to eq('League Phase')
