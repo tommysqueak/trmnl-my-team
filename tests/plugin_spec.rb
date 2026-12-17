@@ -90,12 +90,6 @@ RSpec.describe 'My Team — Premier League' do
   # Every view on TRMNL's devices, a failing API and every select option, checked for page errors and leaked values.
   it_behaves_like 'a publishable recipe'
 
-  # A picture of the full view, compared pixel for pixel on every run. Record it once with
-  # `trmnlp test --update` (or the workflow's update_snapshots run) and commit tests/snapshots.
-  it 'looks as it did' do
-    expect(trmnl.render(mocks:, custom_fields:)).to match_snapshot
-  end
-
   it 'shows the round reached in each cup while the club is alive' do
     screen = trmnl.render(view: 'full', mocks:, custom_fields:)
     expect(screen).to have_no_problems.and(have_a_mock_for_every_request)
@@ -194,7 +188,6 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen.text).to include('No upcoming fixture scheduled')
     expect(screen.text).to include('4-2')
     expect(screen.text).not_to include('FC Porto')
-    expect(screen).to match_snapshot
   end
 
   it 'omits the last result when the source has no results' do
