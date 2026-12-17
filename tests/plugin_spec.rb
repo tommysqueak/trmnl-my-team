@@ -31,7 +31,9 @@ RSpec.describe 'My Team — Premier League' do
       "#{espn}/eng.league_cup/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_carabao') },
       "#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_carabao') },
       "#{espn}/uefa.champions/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_ucl') },
+      "#{espn}/uefa.champions/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_ucl') },
       "#{espn}/uefa.europa/teams/*/schedule?fixture=true" => { json: { events: [] } },
+      "#{espn}/uefa.europa/teams/*/schedule?fixture=false" => { json: { events: [] } },
       "#{espn_v2}/eng.1/standings" => { json: fixture.call('espn_eng1_standings') },
       "#{espn_v2}/uefa.champions/standings" => { json: fixture.call('espn_liverpool_ucl_standings') },
       "#{espn_v2}/uefa.europa/standings" => { json: league_phase_table.call([standings_entry.call('362', 'Aston Villa', 'AVL', 8, 10)]) },
@@ -167,6 +169,41 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen.text).to include('FA Cup').and include('R3')
   end
 
+  it 'shows the last result under the hero' do
+    screen = trmnl.render(view: 'full', mocks:, custom_fields:)
+    expect(screen).to have_no_problems.and(have_a_mock_for_every_request)
+    expect(screen.text).to include('Carabao Cup').and include('AFC Bournemouth').and include('4-2')
+    expect(screen.text).not_to include('FC Porto')
+  end
+
+  it 'keeps the last result through the off-season' do
+    offseason = mocks.merge(
+      "#{espn}/eng.1/teams/*/schedule?fixture=true" => { json: { 'team' => { 'id' => '364', 'displayName' => 'Liverpool' }, 'events' => [] } },
+      "#{espn}/eng.fa/teams/*/schedule?fixture=true" => { json: { events: [] } },
+      "#{espn}/eng.league_cup/teams/*/schedule?fixture=true" => { json: { events: [] } },
+      "#{espn}/uefa.champions/teams/*/schedule?fixture=true" => { json: { events: [] } },
+    )
+    screen = trmnl.render(view: 'full', mocks: offseason, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('No upcoming fixture scheduled')
+    expect(screen.text).to include('4-2')
+    expect(screen.text).not_to include('FC Porto')
+    expect(screen).to match_snapshot
+  end
+
+  it 'omits the last result when the source has no results' do
+    scoreless = mocks.merge(
+      "#{espn}/eng.1/teams/*/schedule?fixture=false" => { json: { events: [] } },
+      "#{espn}/eng.fa/teams/*/schedule?fixture=false" => { json: { events: [] } },
+      "#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: { events: [] } },
+      "#{espn}/uefa.champions/teams/*/schedule?fixture=false" => { json: { events: [] } },
+    )
+    screen = trmnl.render(view: 'full', mocks: scoreless, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('AFC Bournemouth')
+    expect(screen.text).not_to include('4-2')
+  end
+
   it 'keeps the position when the results are unavailable' do
     failed = mocks.merge("#{espn}/eng.1/teams/*/schedule?fixture=false" => { status: 500, body: '' })
     screen = trmnl.render(view: 'full', mocks: failed, custom_fields:)
@@ -256,6 +293,7 @@ RSpec.describe 'My Team — Premier League' do
       expect(result.dig('competitions', 0, 'status', 'type', 'state')).to eq('post')
       expect(result.dig('competitions', 0, 'competitors')).to all(include('winner'))
       expect(result.dig('competitions', 0, 'competitors').map { |c| c.fetch('team') }).to all(include('id'))
+      expect(result.dig('competitions', 0, 'competitors').map { |c| c.fetch('score') }).to all(include('displayValue'))
     end
 
     league_phase = fixture.call('espn_liverpool_ucl_standings').dig('children', 0)
@@ -265,12 +303,14 @@ RSpec.describe 'My Team — Premier League' do
     expect(display_values).to include('rank' => '7', 'points' => '12')
     expect(ucl_entry.fetch('team')).to include('displayName')
 
-    %w[espn_liverpool_results_facup espn_liverpool_results_carabao].each do |name|
+    %w[espn_liverpool_results_facup espn_liverpool_results_carabao espn_liverpool_results_ucl].each do |name|
       payload = fixture.call(name)
       expect(payload.dig('team', 'id')).to eq('364')
+      expect(payload.dig('team', 'displayName')).to eq('Liverpool')
       payload.fetch('events').each do |event|
         competitors = event.dig('competitions', 0, 'competitors')
         expect(competitors).to all(include('winner'))
+        expect(competitors.map { |c| c.fetch('score') }).to all(include('displayValue'))
         expect(competitors.map { |c| c.fetch('team') }).to all(include('displayName'))
         expect(event.fetch('seasonType')).to include('name')
       end
