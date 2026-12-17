@@ -23,7 +23,7 @@ custom_fields:
     field_type: author_bio
     category: sports
     github_url: 'https://github.com/tommysqueak/trmnl-my-team'
-    description: 'This plugin shows your Premier League club''s next fixture: both crests, the competition, and kickoff in your timezone, the score from its most recent match, its league position with points, goal difference and last five results, how far the club has gone in the FA Cup and the Carabao Cup, and where it sits in its European league-phase table.<br /><br /> Data from ESPN''s public site API; refreshes hourly.'
+    description: 'This plugin shows your Premier League club''s next fixture: both crests, the competition, and kickoff in your timezone, the score from its most recent match, its league position with points and its last five results condensed into blocks (top-aligned is a win, middle a draw, bottom a loss), how far the club has gone in the FA Cup and the Carabao Cup, and where it sits in its European league-phase table.<br /><br /> Data from ESPN''s public site API; refreshes hourly.'
   -
     keyname: club
     field_type: select

@@ -36,24 +36,40 @@
       <span class="value value--small">{{ last_result.score }}</span>
     </div>
   {% endif %}
-  {% if strip.size > 0 %}
-    <div class="flex flex--row flex--center gap--xxlarge">
-      {% for chip in strip %}
-        <div class="flex flex--col gap--xsmall text--center">
-          <span class="label label--gray">{{ chip.name }}</span>
-          <span class="value value--small">{{ chip.display }}</span>
+  {% if chips.size > 0 or table %}
+    <div class="flex flex--row flex--between flex--center-y gap--large portrait:flex--col">
+      {% if chips.size > 0 %}
+        <div class="flex flex--row flex--center-y gap--xlarge">
+          {% for chip in chips %}
+            <div class="flex flex--col gap--xsmall text--center">
+              <span class="label label--gray">{{ chip.name }}</span>
+              <span class="value value--small">{{ chip.display }}</span>
+            </div>
+          {% endfor %}
         </div>
-      {% endfor %}
-    </div>
-  {% endif %}
-  {% if chips.size > 0 %}
-    <div class="flex flex--row flex--center gap--xxlarge">
-      {% for chip in chips %}
-        <div class="flex flex--col gap--xsmall text--center">
-          <span class="label label--gray">{{ chip.name }}</span>
-          <span class="value value--small">{{ chip.display }}</span>
+      {% endif %}
+      {% if table %}
+        <div class="flex flex--row flex--center-y gap--xlarge">
+          {% if table.display %}
+            <div class="flex flex--col gap--xsmall text--center">
+              <span class="label label--gray">{{ table.name }}</span>
+              <span class="value value--small">{{ table.display }}</span>
+            </div>
+          {% endif %}
+          {% if table.form.size > 0 %}
+            <div class="flex flex--col gap--xsmall">
+              <span class="label label--gray text--center">Form</span>
+              <div class="flex flex--row gap--xsmall">
+                {% for result in table.form %}
+                  <div class="flex flex--col w--16 h--24 {% if result == 'W' %}flex--top{% elsif result == 'D' %}flex--center-y{% else %}flex--bottom{% endif %}">
+                    <div class="w--16 h--16 bg--black"></div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
         </div>
-      {% endfor %}
+      {% endif %}
     </div>
   {% endif %}
 </div>
