@@ -220,6 +220,23 @@ def cup_progress(results, upcoming, club_id, club_name):
     return 'Out · {}'.format(latest)
 
 
+def last_result(finished, club_id):
+    if not finished:
+        return None
+    event, competition = max(finished, key=lambda pair: kickoff_sort_key(pair[0]))
+    competitor = club_competitor(event, club_id)
+    opponent = next((c for c in competitors_of(event) if c is not competitor), None)
+    scores = [((c or {}).get('score') or {}).get('displayValue') for c in (competitor, opponent)]
+    name = ((opponent or {}).get('team') or {}).get('displayName')
+    if not all([name, *scores]):
+        return None
+    return {
+        'opponent': name,
+        'competition': competition,
+        'score': '{}-{}'.format(scores[0], scores[1]),
+    }
+
+
 def fetch_events(league, club_id, fixture):
     url = '{}/{}/teams/{}/schedule?fixture={}'.format(
         BASE_URL, league, club_id, 'true' if fixture else 'false')
@@ -240,11 +257,13 @@ def run(input):
     chips = []
     strip = []
     upcoming_by_league = {}
+    finished = []
     if club.get('name'):
         try:
             league_results = fetch_events('eng.1', club.get('id'), False)
         except Exception:
             league_results = []
+        finished.extend((e, LEAGUE_LABELS['eng.1']) for e in league_results if result_state(e) == 'post')
         standing = league_chip(club.get('id'))
         if standing:
             strip.append(standing)
@@ -264,10 +283,17 @@ def run(input):
                 results = fetch_events(league, club.get('id'), False)
             except Exception:
                 continue
+            finished.extend((e, LEAGUE_LABELS[league]) for e in results if result_state(e) == 'post')
             display = cup_progress(results, upcoming_by_league.get(league) or [],
                                    club.get('id'), club.get('name'))
             if display:
                 chips.append({'name': LEAGUE_LABELS[league], 'display': display})
+        for league in EURO_LEAGUES:
+            try:
+                results = fetch_events(league, club.get('id'), False)
+            except Exception:
+                continue
+            finished.extend((e, LEAGUE_LABELS[league]) for e in results if result_state(e) == 'post')
         europe = europe_chip(club.get('id'))
         if europe:
             chips.append(europe)
@@ -277,6 +303,7 @@ def run(input):
         'has_fixture': fixture is not None,
         'club': club,
         'fixture': fixture,
+        'last_result': last_result(finished, club.get('id')),
         'strip': strip,
         'chips': chips,
     }
