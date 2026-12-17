@@ -13,7 +13,7 @@ framework_version: latest
 polling_url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{{ club }}/schedule?fixture=true'
 polling_headers: ''
 name: "My Team — Premier League"
-description: "Next fixture, cup rounds and European position"
+description: "Next fixture, cups, Europe position"
 refresh_interval: 60
 serverless_language: python
 custom_fields:
