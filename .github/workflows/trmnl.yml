@@ -48,7 +48,7 @@ jobs:
   push:
     # Take test out of needs to push to TRMNL even when the tests fail.
     needs: [lint, test]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.PUBLISH_TO_TRMNL == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
