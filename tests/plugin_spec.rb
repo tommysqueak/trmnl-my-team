@@ -151,7 +151,7 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen).to have_no_problems.and(have_a_mock_for_every_request)
     expect(screen.text).to include('FA Cup').and include('Premier League').and include('4th · 26 pts')
     expect(screen.text).not_to include('+6')
-    expect(screen.text).to include('Form')
+    expect(screen.text).not_to include('Form')
     expect(screen).to have_css('.bg--black', count: 5)
     expect(screen).to have_css('.flex--top > .bg--black', count: 2)
     expect(screen).to have_css('.flex--center-y > .bg--black', count: 2)
@@ -164,7 +164,7 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen).to have_no_problems
     expect(screen.text).not_to include('4th')
     expect(screen.text).not_to include('26 pts')
-    expect(screen.text).to include('Form')
+    expect(screen.text).not_to include('Form')
     expect(screen).to have_css('.bg--black', count: 5)
     expect(screen.text).to include('FA Cup').and include('R3')
   end
@@ -210,6 +210,7 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen.text).to include('4th · 26 pts')
     expect(screen.text).not_to include('+6')
     expect(screen.text).not_to include('Form')
+    expect(screen).to have_css('.bg--black', count: 0)
   end
 
   it 'shows the results it has before five league games are played' do
@@ -224,7 +225,7 @@ RSpec.describe 'My Team — Premier League' do
     )
     screen = trmnl.render(view: 'full', mocks: early, custom_fields:)
     expect(screen).to have_no_problems
-    expect(screen.text).to include('Form')
+    expect(screen.text).not_to include('Form')
     expect(screen).to have_css('.bg--black', count: 2)
     expect(screen).to have_css('.flex--top > .bg--black', count: 1)
     expect(screen).to have_css('.flex--bottom > .bg--black', count: 1)

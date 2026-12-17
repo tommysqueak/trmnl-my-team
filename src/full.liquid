@@ -49,16 +49,13 @@
         </div>
       {% endif %}
       {% if table %}
-        <div class="flex flex--row flex--center-y gap--xlarge">
-          {% if table.display %}
-            <div class="flex flex--col gap--xsmall text--center">
-              <span class="label label--gray">{{ table.name }}</span>
+        <div class="flex flex--col gap--xsmall text--center">
+          <span class="label label--gray">{{ table.name }}</span>
+          <div class="flex flex--row flex--center flex--center-y gap--xsmall">
+            {% if table.display %}
               <span class="value value--small">{{ table.display }}</span>
-            </div>
-          {% endif %}
-          {% if table.form.size > 0 %}
-            <div class="flex flex--col gap--xsmall">
-              <span class="label label--gray text--center">Form</span>
+            {% endif %}
+            {% if table.form.size > 0 %}
               <div class="flex flex--row gap--[2px] outline">
                 {% for result in table.form %}
                   <div class="flex flex--col w--3 h--6 bg--gray-50 {% if result == 'W' %}flex--top{% elsif result == 'D' %}flex--center-y{% else %}flex--bottom{% endif %}">
@@ -66,8 +63,8 @@
                   </div>
                 {% endfor %}
               </div>
-            </div>
-          {% endif %}
+            {% endif %}
+          </div>
         </div>
       {% endif %}
     </div>
