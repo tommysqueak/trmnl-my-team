@@ -158,6 +158,49 @@ def europe_chip(club_id):
     return None
 
 
+def result_state(event):
+    competitions = (event or {}).get('competitions') or [{}]
+    return (((competitions[0] or {}).get('status') or {}).get('type') or {}).get('state')
+
+
+def league_chip(club_id):
+    try:
+        children = fetch_standings('eng.1')
+    except Exception:
+        return None
+    stats = league_phase_stats(children, club_id) or {}
+    try:
+        position = ordinal(int(stats.get('rank')))
+    except (TypeError, ValueError):
+        return None
+    points = stats.get('points')
+    if not points:
+        return None
+    display = '{} · {} pts'.format(position, points)
+    goal_difference = stats.get('pointDifferential')
+    if goal_difference:
+        display += ' · {}'.format(goal_difference)
+    return {'name': LEAGUE_LABELS['eng.1'], 'display': display}
+
+
+def league_form(events, club_id):
+    played = sorted((e for e in events if isinstance(e, dict) and result_state(e) == 'post'),
+                    key=kickoff_sort_key)[-5:]
+    letters = []
+    for event in played:
+        competitor = club_competitor(event, club_id)
+        if not competitor:
+            continue
+        opponent = next((c for c in competitors_of(event) if c is not competitor), None)
+        if competitor.get('winner') is True:
+            letters.append('W')
+        elif (opponent or {}).get('winner') is True:
+            letters.append('L')
+        else:
+            letters.append('D')
+    return ' '.join(letters) if letters else None
+
+
 def cup_progress(results, upcoming, club_id, club_name):
     played = sorted([e for e in list(results) + list(upcoming) if isinstance(e, dict)],
                     key=kickoff_sort_key)
@@ -195,8 +238,19 @@ def run(input):
     if primary:
         candidates.append((primary, LEAGUE_LABELS['eng.1']))
     chips = []
+    strip = []
     upcoming_by_league = {}
     if club.get('name'):
+        try:
+            league_results = fetch_events('eng.1', club.get('id'), False)
+        except Exception:
+            league_results = []
+        standing = league_chip(club.get('id'))
+        if standing:
+            strip.append(standing)
+        form = league_form(league_results, club.get('id'))
+        if form:
+            strip.append({'name': 'Form', 'display': form})
         for league in FETCHED_LEAGUES:
             try:
                 upcoming_by_league[league] = fetch_events(league, club.get('id'), True)
@@ -223,5 +277,6 @@ def run(input):
         'has_fixture': fixture is not None,
         'club': club,
         'fixture': fixture,
+        'strip': strip,
         'chips': chips,
     }
