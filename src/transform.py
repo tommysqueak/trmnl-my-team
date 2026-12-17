@@ -1,4 +1,3 @@
-import json
 from datetime import datetime, timezone
 
 import requests
@@ -84,6 +83,7 @@ def run(input):
     primary = first_upcoming(input.get('events'))
     if primary:
         candidates.append((primary, LEAGUE_LABELS['eng.1']))
+    upcoming_by_league = {}
     if club.get('name'):
         for league in FETCHED_LEAGUES:
             try:
