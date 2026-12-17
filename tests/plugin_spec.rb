@@ -4,7 +4,23 @@
 # Docs: https://github.com/usetrmnl/trmnlp#testing-plugins
 RSpec.describe 'My Team — Premier League' do
   espn = 'https://site.api.espn.com/apis/site/v2/sports/soccer'
+  espn_v2 = 'https://site.api.espn.com/apis/v2/sports/soccer'
   fixture = ->(name) { JSON.parse(File.read(File.join(__dir__, 'fixtures', "#{name}.json"))) }
+
+  # A minimal league-phase table in the ESPN shape, holding just the fields the transform reads.
+  standings_entry = lambda do |id, name, abbreviation, rank, points|
+    {
+      'team' => { 'id' => id, 'displayName' => name, 'abbreviation' => abbreviation },
+      'stats' => [
+        { 'name' => 'gamesPlayed', 'value' => 6.0, 'displayValue' => '6' },
+        { 'name' => 'points', 'value' => points.to_f, 'displayValue' => points.to_s },
+        { 'name' => 'rank', 'value' => rank.to_f, 'displayValue' => rank.to_s },
+      ],
+    }
+  end
+  league_phase_table = lambda do |entries|
+    { 'children' => [{ 'name' => 'League Phase', 'standings' => { 'entries' => entries } }] }
+  end
 
   let(:mocks) do
     {
@@ -14,6 +30,9 @@ RSpec.describe 'My Team — Premier League' do
       "#{espn}/eng.league_cup/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_carabao') },
       "#{espn}/eng.league_cup/teams/*/schedule?fixture=false" => { json: fixture.call('espn_liverpool_results_carabao') },
       "#{espn}/uefa.champions/teams/*/schedule?fixture=true" => { json: fixture.call('espn_liverpool_schedule_ucl') },
+      "#{espn}/uefa.europa/teams/*/schedule?fixture=true" => { json: { events: [] } },
+      "#{espn_v2}/uefa.champions/standings" => { json: fixture.call('espn_liverpool_ucl_standings') },
+      "#{espn_v2}/uefa.europa/standings" => { json: league_phase_table.call([standings_entry.call('362', 'Aston Villa', 'AVL', 8, 10)]) },
     }
   end
 
@@ -96,6 +115,33 @@ RSpec.describe 'My Team — Premier League' do
     expect(screen.text).to include('Carabao Cup').and include('QF')
   end
 
+  it 'shows the European league-phase position while the club is in Europe' do
+    screen = trmnl.render(view: 'full', mocks:, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('Champions League').and include('7th · 12 pts')
+  end
+
+  it "reads a Europa League club's position from that table instead" do
+    europe_mocks = mocks.merge(
+      "#{espn_v2}/uefa.champions/standings" => { json: league_phase_table.call([standings_entry.call('86', 'Real Madrid', 'RMA', 1, 18)]) },
+      "#{espn_v2}/uefa.europa/standings" => { json: league_phase_table.call([standings_entry.call('364', 'Liverpool', 'LIV', 3, 11)]) },
+    )
+    screen = trmnl.render(view: 'full', mocks: europe_mocks, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).to include('Europa League').and include('3rd · 11 pts')
+    expect(screen.text).not_to include('Champions League')
+  end
+
+  it 'omits the European section for a club without European football' do
+    domestic_mocks = mocks.merge(
+      "#{espn_v2}/uefa.champions/standings" => { json: league_phase_table.call([standings_entry.call('86', 'Real Madrid', 'RMA', 1, 18)]) },
+    )
+    screen = trmnl.render(view: 'full', mocks: domestic_mocks, custom_fields:)
+    expect(screen).to have_no_problems
+    expect(screen.text).not_to include('Champions League')
+    expect(screen.text).not_to include('Europa League')
+  end
+
   it 'shows an honest empty state when no fixture is scheduled anywhere' do
     screen = trmnl.render(mocks: { '*' => { json: { events: [] } } }, custom_fields:)
     expect(screen).to have_no_problems.and(have_no_leaked_text).and(have_ink)
@@ -138,6 +184,13 @@ RSpec.describe 'My Team — Premier League' do
     names = entry.fetch('stats').map { it.fetch('name') }
     expect(names).to include('rank', 'points', 'pointDifferential')
     expect(entry.fetch('team')).to include('displayName')
+
+    league_phase = fixture.call('espn_liverpool_ucl_standings').dig('children', 0)
+    expect(league_phase.fetch('name')).to eq('League Phase')
+    ucl_entry = league_phase.dig('standings', 'entries').find { it.dig('team', 'id') == '364' }
+    display_values = ucl_entry.fetch('stats').to_h { |stat| [stat.fetch('name'), stat.fetch('displayValue')] }
+    expect(display_values).to include('rank' => '7', 'points' => '12')
+    expect(ucl_entry.fetch('team')).to include('displayName')
 
     %w[espn_liverpool_results_facup espn_liverpool_results_carabao].each do |name|
       payload = fixture.call(name)

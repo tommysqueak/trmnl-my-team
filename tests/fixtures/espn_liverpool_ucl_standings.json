@@ -1,0 +1,27 @@
+{
+  "children": [
+    {
+      "name": "League Phase",
+      "standings": {
+        "entries": [
+          {
+            "team": { "id": "86", "displayName": "Real Madrid", "abbreviation": "RMA" },
+            "stats": [
+              { "name": "gamesPlayed", "value": 6.0, "displayValue": "6" },
+              { "name": "points", "value": 18.0, "displayValue": "18" },
+              { "name": "rank", "value": 1.0, "displayValue": "1" }
+            ]
+          },
+          {
+            "team": { "id": "364", "displayName": "Liverpool", "abbreviation": "LIV" },
+            "stats": [
+              { "name": "gamesPlayed", "value": 6.0, "displayValue": "6" },
+              { "name": "points", "value": 12.0, "displayValue": "12" },
+              { "name": "rank", "value": 7.0, "displayValue": "7" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

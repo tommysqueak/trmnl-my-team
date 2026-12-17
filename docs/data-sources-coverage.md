@@ -12,7 +12,7 @@ Legend: ✅ verified with probe · ⚠️ partial/derivable · ❌ absent
 | Form (last 5) | ❌ derivable from results (scoreboard/schedule) | ❌ no form field in v5 tables | ❌ | ❌ | ⚠️ derivable where results exist | ❌ |
 | FA Cup | ✅ `eng.fa` scoreboard (probe: Guiseley 2–4 Notts County, FT) | ❌ PL only | ❌ FA Cup = TIER_TWO (paid) | ❌ cup feeds not usable free | ❌ league only | ✅ fixtures (3 Liverpool events) |
 | Carabao | ✅ `eng.league_cup` scoreboard (probe: Liverpool QF vs Bournemouth listed) | ❌ | ❌ League Cup = TIER_THREE (paid) | ❌ | ❌ | ✅ fixtures (3 events) |
-| European league-phase table | ✅ `uefa.champions` standings child "League Phase": rank/points/GD per team | ❌ | ✅ CL is TIER_ONE (token) | ❌ UCL table lookup returns empty | ❌ | ⚠️ fixtures only |
+| European league-phase table | ✅ `{uefa.champions,uefa.europa}` standings child "League Phase": rank/points/GD per team (on `apis/v2`, see ADR 0001) | ❌ | ✅ CL is TIER_ONE (token) | ❌ UCL table lookup returns empty | ❌ | ⚠️ fixtures only |
 | Crests | ✅ scoreboard `competitors[].team.logo` (e.g. `https://a.espncdn.com/i/teamlogos/soccer/500/364.png` for Liverpool) | ❌ absent from v5 tables | ✅ `crests.football-data.org` URLs | ✅ `strBadge` URLs | ❌ | ❌ |
 | Live scores | ✅ probe: live event `Al Nassr at Al Fayha`, clock `86'`, score 2–4, `state: "in"` | ❓ untested (no documented feed) | ⚠️ v4 updates scores but update cadence unspecified on free tier | ❌ free v1 livescore lacks PL/Europe (minor leagues only); v2 premium | ❌ | ❌ |
 
