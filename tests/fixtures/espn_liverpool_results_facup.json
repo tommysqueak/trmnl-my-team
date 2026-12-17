@@ -1,0 +1,25 @@
+{
+  "events": [],
+  "season": {
+    "displayName": "2026-27 English FA Cup",
+    "half": 1,
+    "name": "Second Round",
+    "type": 14601,
+    "year": 2026
+  },
+  "status": "success",
+  "team": {
+    "abbreviation": "LIV",
+    "clubhouse": "https://www.espn.com/soccer/club/_/id/364/liverpool",
+    "color": "d11317",
+    "displayName": "Liverpool",
+    "id": "364",
+    "isNational": false,
+    "location": "Liverpool",
+    "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+    "logoDark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/364.png",
+    "name": "Liverpool",
+    "seasonSummary": "2026-27"
+  },
+  "timestamp": "2026-12-17T11:21:53Z"
+}
