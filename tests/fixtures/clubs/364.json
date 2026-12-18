@@ -1,0 +1,1081 @@
+{
+  "schedule_pl": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-12-19T17:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "367",
+                  "displayName": "Tottenham Hotspur",
+                  "abbreviation": "TOT",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_pl": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-11-08T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "384",
+                  "displayName": "Crystal Palace",
+                  "abbreviation": "CRY",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-22T16:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "360",
+                  "displayName": "Manchester United",
+                  "abbreviation": "MAN",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29T12:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02T19:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Liverpool advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "366",
+                  "displayName": "Sunderland",
+                  "abbreviation": "SUN",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-05T12:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Chelsea advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "363",
+                  "displayName": "Chelsea",
+                  "abbreviation": "CHE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_fa": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-09T17:15Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "393",
+                  "displayName": "Nottingham Forest",
+                  "abbreviation": "NFO",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_fa": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": []
+  },
+  "schedule_carabao": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-12T20:00Z",
+        "seasonType": {
+          "name": "Semifinals"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": "1st Leg",
+                "text": null
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "384",
+                  "displayName": "Crystal Palace",
+                  "abbreviation": "CRY",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_carabao": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2026-09-15T19:00Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "367",
+                  "displayName": "Tottenham Hotspur",
+                  "abbreviation": "TOT",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-10-28T20:00Z",
+        "seasonType": {
+          "name": "Fourth Round"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": "Liverpool win 6-5 on penalties",
+                "text": null
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "363",
+                  "displayName": "Chelsea",
+                  "abbreviation": "CHE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16T20:00Z",
+        "seasonType": {
+          "name": "Quarterfinals"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Liverpool advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "349",
+                  "displayName": "AFC Bournemouth",
+                  "abbreviation": "BOU",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_ucl": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": [
+      {
+        "date": "2027-01-19T20:00Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "110",
+                  "displayName": "Internazionale",
+                  "abbreviation": "INT",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_ucl": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": [
+      {
+        "date": "2026-09-09T19:00Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "1068",
+                  "displayName": "Atlético Madrid",
+                  "abbreviation": "ATM",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-10-14T16:45Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "4411",
+                  "displayName": "LASK Linz",
+                  "abbreviation": "LAS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-10-20T19:00Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "102",
+                  "displayName": "Villarreal",
+                  "abbreviation": "VIL",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-04T17:45Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "436",
+                  "displayName": "Fenerbahce",
+                  "abbreviation": "FEN",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-25T20:00Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "570",
+                  "displayName": "Club Brugge",
+                  "abbreviation": "BRU",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-09T20:00Z",
+        "seasonType": {
+          "name": "League Phase"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "FC Porto advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "437",
+                  "displayName": "FC Porto",
+                  "abbreviation": "FCP",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_uel": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  },
+  "results_uel": {
+    "team": {
+      "id": "364",
+      "displayName": "Liverpool",
+      "abbreviation": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  }
+}

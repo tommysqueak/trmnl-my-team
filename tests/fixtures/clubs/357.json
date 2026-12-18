@@ -1,0 +1,626 @@
+{
+  "schedule_pl": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-12-19T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "370",
+                  "displayName": "Fulham",
+                  "abbreviation": "FUL",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_pl": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-11-07T12:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "367",
+                  "displayName": "Tottenham Hotspur",
+                  "abbreviation": "TOT",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-21T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "363",
+                  "displayName": "Chelsea",
+                  "abbreviation": "CHE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-28T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "388",
+                  "displayName": "Coventry City",
+                  "abbreviation": "COV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02T19:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Manchester City advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "382",
+                  "displayName": "Manchester City",
+                  "abbreviation": "MNC",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-05T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Leeds United advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_fa": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-09T17:45Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "384",
+                  "displayName": "Crystal Palace",
+                  "abbreviation": "CRY",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_fa": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": []
+  },
+  "schedule_carabao": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": []
+  },
+  "results_carabao": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2026-08-25T19:00Z",
+        "seasonType": {
+          "name": "Second Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "393",
+                  "displayName": "Nottingham Forest",
+                  "abbreviation": "NFO",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-09-09T19:15Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                "team": {
+                  "id": "363",
+                  "displayName": "Chelsea",
+                  "abbreviation": "CHE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_ucl": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "results_ucl": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "schedule_uel": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  },
+  "results_uel": {
+    "team": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  }
+}
