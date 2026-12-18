@@ -1,0 +1,631 @@
+{
+  "schedule_pl": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-12-20T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "331",
+                  "displayName": "Brighton & Hove Albion",
+                  "abbreviation": "BHA",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_pl": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-11-08T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "349",
+                  "displayName": "AFC Bournemouth",
+                  "abbreviation": "BOU",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-21T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "367",
+                  "displayName": "Tottenham Hotspur",
+                  "abbreviation": "TOT",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-28T17:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "362",
+                  "displayName": "Aston Villa",
+                  "abbreviation": "AVL",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-01T20:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Coventry City advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "388",
+                  "displayName": "Coventry City",
+                  "abbreviation": "COV",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-05T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Leeds United advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "357",
+                  "displayName": "Leeds United",
+                  "abbreviation": "LEE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Newcastle United advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "361",
+                  "displayName": "Newcastle United",
+                  "abbreviation": "NEW",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_fa": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-09T15:00Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "349",
+                  "displayName": "AFC Bournemouth",
+                  "abbreviation": "BOU",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_fa": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": []
+  },
+  "schedule_carabao": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": []
+  },
+  "results_carabao": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2026-08-25T18:45Z",
+        "seasonType": {
+          "name": "Second Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "375",
+                  "displayName": "Leicester City",
+                  "abbreviation": "LEI",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-09-15T19:00Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "373",
+                  "displayName": "Ipswich Town",
+                  "abbreviation": "IPS",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "359",
+                  "displayName": "Arsenal",
+                  "abbreviation": "ARS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_ucl": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "results_ucl": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "schedule_uel": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  },
+  "results_uel": {
+    "team": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  }
+}

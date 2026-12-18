@@ -1,0 +1,669 @@
+{
+  "schedule_pl": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-12-19T12:30Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "361",
+                  "displayName": "Newcastle United",
+                  "abbreviation": "NEW",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_pl": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-11-08T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "331",
+                  "displayName": "Brighton & Hove Albion",
+                  "abbreviation": "BHA",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-23T20:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-28T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "360",
+                  "displayName": "Manchester United",
+                  "abbreviation": "MAN",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02T20:15Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "359",
+                  "displayName": "Arsenal",
+                  "abbreviation": "ARS",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-05T20:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "382",
+                  "displayName": "Manchester City",
+                  "abbreviation": "MNC",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12T15:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Brentford advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "370",
+                  "displayName": "Fulham",
+                  "abbreviation": "FUL",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_fa": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-10T14:30Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "306",
+                  "displayName": "Hull City",
+                  "abbreviation": "HUL",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_fa": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": []
+  },
+  "schedule_carabao": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": []
+  },
+  "results_carabao": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2026-08-25T19:00Z",
+        "seasonType": {
+          "name": "Second Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "392",
+                  "displayName": "Birmingham City",
+                  "abbreviation": "BIR",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-09-15T19:00Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "338",
+                  "displayName": "Reading",
+                  "abbreviation": "REA",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-10-28T19:45Z",
+        "seasonType": {
+          "name": "Fourth Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "366",
+                  "displayName": "Sunderland",
+                  "abbreviation": "SUN",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_ucl": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "results_ucl": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "schedule_uel": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  },
+  "results_uel": {
+    "team": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  }
+}

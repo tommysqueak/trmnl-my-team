@@ -325,4 +325,7 @@ RSpec.describe 'My Team — Premier League' do
     expect(advances).to include(true)
     expect(fixture.call('espn_liverpool_results_facup').fetch('events')).to be_empty
   end
+
+  # The per-club and season-edge checks live in tests/manual/clubs.rb, excluded from the default run:
+  # trmnlp test tests/manual/clubs.rb
 end

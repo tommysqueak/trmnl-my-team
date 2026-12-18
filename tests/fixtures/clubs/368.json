@@ -1,0 +1,781 @@
+{
+  "schedule_pl": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-12-20T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "393",
+                  "displayName": "Nottingham Forest",
+                  "abbreviation": "NFO",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_pl": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Premier League"
+    },
+    "events": [
+      {
+        "date": "2026-11-06T20:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "388",
+                  "displayName": "Coventry City",
+                  "abbreviation": "COV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-23T20:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "337",
+                  "displayName": "Brentford",
+                  "abbreviation": "BRE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29T12:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "364",
+                  "displayName": "Liverpool",
+                  "abbreviation": "LIV",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02T20:15Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Aston Villa advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "362",
+                  "displayName": "Aston Villa",
+                  "abbreviation": "AVL",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-06T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "370",
+                  "displayName": "Fulham",
+                  "abbreviation": "FUL",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13T14:00Z",
+        "seasonType": {
+          "name": "2026-27 English Premier League"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Brighton & Hove Albion advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                "team": {
+                  "id": "331",
+                  "displayName": "Brighton & Hove Albion",
+                  "abbreviation": "BHA",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_fa": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-08T19:30Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "380",
+                  "displayName": "Wolverhampton Wanderers",
+                  "abbreviation": "WOL",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_fa": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English FA Cup"
+    },
+    "events": []
+  },
+  "schedule_carabao": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2027-01-12T20:00Z",
+        "seasonType": {
+          "name": "Semifinals"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": "1st Leg",
+                "text": null
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "pre"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": null,
+                  "displayValue": null
+                },
+                "team": {
+                  "id": "382",
+                  "displayName": "Manchester City",
+                  "abbreviation": "MNC",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "results_carabao": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 English Carabao Cup"
+    },
+    "events": [
+      {
+        "date": "2026-08-26T19:00Z",
+        "seasonType": {
+          "name": "Second Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "394",
+                  "displayName": "Preston North End",
+                  "abbreviation": "PNE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-09-16T18:45Z",
+        "seasonType": {
+          "name": "Third Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "380",
+                  "displayName": "Wolverhampton Wanderers",
+                  "abbreviation": "WOL",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-10-29T19:45Z",
+        "seasonType": {
+          "name": "Fourth Round"
+        },
+        "competitions": [
+          {
+            "notes": [],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": true,
+                "advance": null,
+                "score": {
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                "team": {
+                  "id": "361",
+                  "displayName": "Newcastle United",
+                  "abbreviation": "NEW",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17T20:00Z",
+        "seasonType": {
+          "name": "Quarterfinals"
+        },
+        "competitions": [
+          {
+            "notes": [
+              {
+                "headline": null,
+                "text": "Everton advances."
+              }
+            ],
+            "status": {
+              "type": {
+                "state": "post"
+              }
+            },
+            "competitors": [
+              {
+                "homeAway": "home",
+                "winner": null,
+                "advance": null,
+                "score": {
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                "team": {
+                  "id": "3891",
+                  "displayName": "Fleetwood Town",
+                  "abbreviation": "FLE",
+                  "logo": null
+                }
+              },
+              {
+                "homeAway": "away",
+                "winner": true,
+                "advance": true,
+                "score": {
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                "team": {
+                  "id": "368",
+                  "displayName": "Everton",
+                  "abbreviation": "EVE",
+                  "logo": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schedule_ucl": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "results_ucl": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Champions League"
+    },
+    "events": []
+  },
+  "schedule_uel": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  },
+  "results_uel": {
+    "team": {
+      "id": "368",
+      "displayName": "Everton",
+      "abbreviation": "EVE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+    },
+    "season": {
+      "year": 2026,
+      "displayName": "2026-27 UEFA Europa League"
+    },
+    "events": []
+  }
+}
